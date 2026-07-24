@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Open World Game</title>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #222;
+}
+
+#gameContainer {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+#world {
+    width: 2000px;
+    height: 2000px;
+    position: absolute;
+    background: linear-gradient(#3cb043, #2e8b57);
+}
+
+.player {
+    width: 40px;
+    height: 40px;
+    background: blue;
+    position: absolute;
+    border-radius: 8px;
+}
+
+.tree {
+    width: 60px;
+    height: 60px;
+    background: darkgreen;
+    position: absolute;
+    border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="gameContainer">
+    <div id="world">
+        <div class="player" id="player"></div>
+    </div>
+</div>
+
+<script>
+const player = document.getElementById("player");
+const world = document.getElementById("world");
+
+let playerX = 1000;
+let playerY = 1000;
+let speed = 5;
+let keys = {};
+
+player.style.left = playerX + "px";
+player.style.top = playerY + "px";
+
+// Create random trees
+for(let i = 0; i < 30; i++){
+    let tree = document.createElement("div");
+    tree.classList.add("tree");
+    tree.style.left = Math.random() * 1900 + "px";
+    tree.style.top = Math.random() * 1900 + "px";
+    world.appendChild(tree);
+}
+
+document.addEventListener("keydown", (e) => {
+    keys[e.key] = true;
+});
+
+document.addEventListener("keyup", (e) => {
+    keys[e.key] = false;
+});
+
+function update(){
+    if(keys["ArrowUp"] || keys["w"]) playerY -= speed;
+    if(keys["ArrowDown"] || keys["s"]) playerY += speed;
+    if(keys["ArrowLeft"] || keys["a"]) playerX -= speed;
+    if(keys["ArrowRight"] || keys["d"]) playerX += speed;
+
+    playerX = Math.max(0, Math.min(1960, playerX));
+    playerY = Math.max(0, Math.min(1960, playerY));
+
+    player.style.left = playerX + "px";
+    player.style.top = playerY + "px";
+
+    // Camera follow
+    world.style.left = (window.innerWidth / 2 - playerX - 20) + "px";
+    world.style.top = (window.innerHeight / 2 - playerY - 20) + "px";
+
+    requestAnimationFrame(update);
+}
+
+update();
+</script>
+
+</body>
+</html>
