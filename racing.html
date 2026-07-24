@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AIVerse 3D Racing</title>
+
+<style>
+body{
+<!-- Navigation Bar -->
+<div class="navbar">
+
+    <div class="nav-logo">
+        🌌 AIVerse
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">🏠 Home</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="ai.html">🤖 AI</a>
+        <a href="games.html">🎮 Games</a>
+        <a href="profile.html">👤 Profile</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="settings.html">⚙️ Settings</a>
+    </div>
+
+</div>
+
+<div class="container">
+    margin:0;
+    overflow:hidden;
+    background:black;
+}
+
+#title{
+    position:absolute;
+    top:10px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:30px;
+    z-index:2;
+}
+</style>
+
+</head>
+
+
+<body>
+
+<div id="title">
+🏎️ AIVerse 3D Racing
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+
+<script>
+
+let scene = new THREE.Scene();
+
+let camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+
+let renderer = new THREE.WebGLRenderer();
+
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
+
+document.body.appendChild(renderer.domElement);
+
+
+
+// Road
+
+let road = new THREE.Mesh(
+
+new THREE.BoxGeometry(8,0.2,100),
+
+new THREE.MeshBasicMaterial({
+color:0x333333
+})
+
+);
+
+scene.add(road);
+
+
+
+// Car
+
+let car = new THREE.Mesh(
+
+new THREE.BoxGeometry(1,0.5,2),
+
+new THREE.MeshBasicMaterial({
+color:0xff0000
+})
+
+);
+
+car.position.y=0.5;
+
+car.position.z=5;
+
+scene.add(car);
+
+
+
+// Camera
+
+camera.position.set(0,4,8);
+
+camera.lookAt(car.position);
+
+
+
+// Light
+
+let light = new THREE.AmbientLight(0xffffff);
+
+scene.add(light);
+
+
+
+// Animation
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+
+road.position.z +=0.2;
+
+
+if(road.position.z>10){
+
+road.position.z=0;
+
+}
+
+
+renderer.render(scene,camera);
+
+}
+
+
+animate();
+
+
+</script>
+
+
+</body>
+
+</html>

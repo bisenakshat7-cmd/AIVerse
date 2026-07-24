@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AIVerse Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .cell {
+            width: 80px;
+            height: 80px;
+            font-size: 35px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+<!-- Navigation Bar -->
+<div class="navbar">
+
+    <div class="nav-logo">
+        🌌 AIVerse
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">🏠 Home</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="ai.html">🤖 AI</a>
+        <a href="games.html">🎮 Games</a>
+        <a href="profile.html">👤 Profile</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="settings.html">⚙️ Settings</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+<div class="navbar">
+    <div class="nav-logo">🌌 AIVerse</div>
+
+    <div class="nav-links">
+        <a href="index.html">🏠 Home</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="ai.html">🤖 AI</a>
+        <a href="games.html">🎮 Games</a>
+        <a href="profile.html">👤 Profile</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="settings.html">⚙️ Settings</a>
+    </div>
+</div>
+
+<!-- Iske niche baaki page ka content -->
+<div class="container">
+
+    ...
+    
+</div>
+
+</body>
+<div class="container">
+
+<h1>🎮 Tic Tac Toe</h1>
+
+<h2 id="turn">Player X Turn</h2>
+
+<div class="board">
+
+<button class="cell" onclick="play(0)"></button>
+<button class="cell" onclick="play(1)"></button>
+<button class="cell" onclick="play(2)"></button>
+
+<button class="cell" onclick="play(3)"></button>
+<button class="cell" onclick="play(4)"></button>
+<button class="cell" onclick="play(5)"></button>
+
+<button class="cell" onclick="play(6)"></button>
+<button class="cell" onclick="play(7)"></button>
+<button class="cell" onclick="play(8)"></button>
+
+</div>
+
+<br>
+
+<p>
+🏆 Wins: <span id="wins">0</span>
+</p>
+
+<p>
+🎮 Games: <span id="games">0</span>
+</p>
+
+
+<button onclick="resetGame()">
+Restart 🔄
+</button>
+
+<br><br>
+
+<a href="games.html">
+⬅ Back to Games
+</a>
+
+</div>
+
+
+<script>
+
+let player = "X";
+
+let board = ["","","","","","","","",""];
+
+let wins = localStorage.getItem("wins") || 0;
+
+let games = localStorage.getItem("games") || 0;
+
+
+document.getElementById("wins").innerHTML = wins;
+document.getElementById("games").innerHTML = games;
+
+
+function play(index){
+
+if(board[index]==""){
+
+board[index]=player;
+
+document.getElementsByClassName("cell")[index].innerHTML=player;
+
+
+if(checkWinner()){
+
+alert(player+" Wins 🎉");
+
+wins++;
+games++;
+
+saveData();
+
+resetGame();
+
+return;
+
+}
+
+
+if(!board.includes("")){
+
+alert("Draw 🤝");
+
+games++;
+
+saveData();
+
+resetGame();
+
+return;
+
+}
+
+
+player = player=="X" ? "O" : "X";
+
+document.getElementById("turn").innerHTML =
+"Player "+player+" Turn";
+
+}
+
+}
+
+
+function checkWinner(){
+
+let win=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+
+for(let a of win){
+
+if(board[a[0]] &&
+board[a[0]]==board[a[1]] &&
+board[a[1]]==board[a[2]]){
+
+return true;
+
+}
+
+}
+
+return false;
+
+}
+
+
+function saveData(){
+
+localStorage.setItem("wins",wins);
+
+localStorage.setItem("games",games);
+
+document.getElementById("wins").innerHTML=wins;
+
+document.getElementById("games").innerHTML=games;
+
+}
+
+
+function resetGame(){
+
+board=["","","","","","","","",""];
+
+player="X";
+
+let cells=document.getElementsByClassName("cell");
+
+for(let c of cells){
+
+c.innerHTML="";
+
+}
+
+document.getElementById("turn").innerHTML="Player X Turn";
+
+}
+
+
+</script>
+
+</body>
+
+</html>
